@@ -23,8 +23,8 @@ terraform {
 }
 
 provider "relyance" {
-  # endpoint defaults to the production Relyance API; set it only to target a
-  # non-production environment (env: RELYANCE_ENDPOINT).
+  # The default is https://api.relyance.ai (US). For EU workspaces, set
+  # endpoint = "https://api.eu1.relyance.ai" or use RELYANCE_ENDPOINT.
   client_id = var.relyance_client_id
   # one of client_secret / jwk_json (private_key_jwt):
   client_secret = var.relyance_client_secret

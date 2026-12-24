@@ -31,6 +31,22 @@ func TestResolveTimeout(t *testing.T) {
 	}
 }
 
+func TestResolveEndpoint(t *testing.T) {
+	t.Setenv("RELYANCE_ENDPOINT", "")
+	cfg := providerModel{Endpoint: types.StringNull()}
+	if got := resolveEndpoint(cfg); got != "https://api.relyance.ai" {
+		t.Fatalf("unexpected default endpoint %q", got)
+	}
+	t.Setenv("RELYANCE_ENDPOINT", "https://api.eu1.relyance.ai/")
+	if got := resolveEndpoint(cfg); got != "https://api.eu1.relyance.ai" {
+		t.Fatalf("unexpected environment endpoint %q", got)
+	}
+	cfg.Endpoint = types.StringValue("https://beta.api.eu1.relyance.ai/")
+	if got := resolveEndpoint(cfg); got != "https://beta.api.eu1.relyance.ai" {
+		t.Fatalf("unexpected explicit endpoint %q", got)
+	}
+}
+
 func TestRequireSecureEndpoint(t *testing.T) {
 	cases := []struct {
 		endpoint string

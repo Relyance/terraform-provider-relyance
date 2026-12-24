@@ -35,8 +35,8 @@ func providerSchema() pschema.Schema {
 		Attributes: map[string]pschema.Attribute{
 			"endpoint": pschema.StringAttribute{
 				Optional: true,
-				Description: "Relyance API host. Defaults to the production endpoint; override only for " +
-					"non-production environments. Env: RELYANCE_ENDPOINT",
+				Description: "Relyance API host. Defaults to https://api.relyance.ai (US). " +
+					"For EU workspaces, use https://api.eu1.relyance.ai. Env: RELYANCE_ENDPOINT",
 			},
 			"client_id": pschema.StringAttribute{
 				Optional:    true,

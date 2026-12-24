@@ -19,7 +19,7 @@ import (
 // Config carries everything needed to mint tokens for one provider instance.
 type Config struct {
 	// TokenURL is the identity service's public token endpoint, e.g.
-	// https://beta.api.relyance.ai/oauth/token.
+	// https://api.relyance.ai/oauth/token.
 	TokenURL string
 	// ClientID identifies the tenant OAuth client.
 	ClientID string

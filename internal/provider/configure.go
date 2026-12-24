@@ -31,8 +31,8 @@ const (
 	// token for the target service's audience per route (x-service-audience).
 	defaultAudience = "api://identity"
 	// defaultEndpoint is the production API host; overridable via the
-	// endpoint attribute or RELYANCE_ENDPOINT for non-prod environments.
-	defaultEndpoint = "https://beta.api.relyance.ai"
+	// endpoint attribute or RELYANCE_ENDPOINT for EU and non-production environments.
+	defaultEndpoint = "https://api.relyance.ai"
 	// defaultTimeoutSec is the HTTP client timeout when unset or set to a
 	// non-positive value.
 	defaultTimeoutSec = 60
@@ -51,6 +51,11 @@ func (b *Bundle) GetClient() *client.Client { return b.Client }
 // GetValidateOnPlan reports whether plan-time server validation is enabled.
 func (b *Bundle) GetValidateOnPlan() bool { return b.ValidateOnPlan }
 
+func resolveEndpoint(cfg providerModel) string {
+	endpoint := firstNonEmpty(strVal(cfg.Endpoint), firstNonEmpty(os.Getenv("RELYANCE_ENDPOINT"), defaultEndpoint))
+	return strings.TrimRight(endpoint, "/")
+}
+
 func configureProvider(ctx context.Context, req tfprovider.ConfigureRequest, resp *tfprovider.ConfigureResponse) {
 	var cfg providerModel
 	resp.Diagnostics.Append(req.Config.Get(ctx, &cfg)...)
@@ -58,8 +63,7 @@ func configureProvider(ctx context.Context, req tfprovider.ConfigureRequest, res
 		return
 	}
 
-	endpoint := firstNonEmpty(strVal(cfg.Endpoint), firstNonEmpty(os.Getenv("RELYANCE_ENDPOINT"), defaultEndpoint))
-	endpoint = strings.TrimRight(endpoint, "/")
+	endpoint := resolveEndpoint(cfg)
 	// Credentials (client_secret / signed assertion) are transmitted to endpoint's
 	// /oauth/token, so refuse to send them over cleartext http (loopback allowed for testing).
 	if err := requireSecureEndpoint(endpoint); err != nil {
