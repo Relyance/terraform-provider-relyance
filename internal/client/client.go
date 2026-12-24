@@ -28,7 +28,7 @@ type Client struct {
 }
 
 // New builds a Client. baseURL is the host root, e.g.
-// https://beta.api.relyance.ai — the generated client appends the
+// https://api.relyance.ai — the generated client appends the
 // /api/integrations/... paths from the spec. Transport concerns (auth header,
 // retries, user-agent, timeout) belong to hc, wired by the provider's Configure.
 func New(baseURL string, hc *http.Client) *Client {
