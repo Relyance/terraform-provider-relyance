@@ -31,7 +31,7 @@ const (
 	// token for the target service's audience per route (x-service-audience).
 	defaultAudience = "api://identity"
 	// defaultEndpoint is the production API host; overridable via the
-	// endpoint attribute or RELYANCE_ENDPOINT for non-prod environments.
+	// endpoint attribute or RELYANCE_ENDPOINT for EU and non-production environments.
 	defaultEndpoint = "https://api.relyance.ai"
 	// defaultTimeoutSec is the HTTP client timeout when unset or set to a
 	// non-positive value.

@@ -94,8 +94,8 @@ Two client authentication methods are supported (configure exactly one):
 
 ```terraform
 provider "relyance" {
-  # endpoint defaults to the production Relyance API; set it only to target a
-  # non-production environment. Env: RELYANCE_ENDPOINT
+  # The default is https://api.relyance.ai (US). For EU workspaces, set
+  # endpoint = "https://api.eu1.relyance.ai" or use RELYANCE_ENDPOINT.
   client_id = var.relyance_client_id
 
   # One of client_secret / jwk_json (private_key_jwt):
@@ -145,7 +145,7 @@ you drift visibility without exposing material.
 - `audience` (String) Token audience. Default api://identity — the edge gateway exchanges per-route; override only for testing. Env: RELYANCE_AUDIENCE
 - `client_id` (String) Tenant OAuth client id. Env: RELYANCE_CLIENT_ID
 - `client_secret` (String, Sensitive) OAuth client secret (client_secret_post). Conflicts with jwk_json. Env: RELYANCE_CLIENT_SECRET
-- `endpoint` (String) Relyance API host. Defaults to the production endpoint; override only for non-production environments. Env: RELYANCE_ENDPOINT
+- `endpoint` (String) Relyance API host. Defaults to https://api.relyance.ai (US). For EU workspaces, use https://api.eu1.relyance.ai. Env: RELYANCE_ENDPOINT
 - `jwk_json` (String, Sensitive) Private JWK (JSON) for private_key_jwt client authentication. Conflicts with client_secret. Env: RELYANCE_JWK_JSON
 - `retry_max` (Number) Max retries for 429/5xx (default 3). Env: RELYANCE_RETRY_MAX
 - `retry_wait_max_seconds` (Number) Maximum retry backoff (default 30).
